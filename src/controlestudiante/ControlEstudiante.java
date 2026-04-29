@@ -18,31 +18,51 @@ public class ControlEstudiante {
     public static void main(String[] args) {
         // TODO code application logic here
         Scanner sc = new Scanner(System.in);
-        String rpta="s";
+        int op;
         EstudianteControlador ec = new EstudianteControlador();
-        while(rpta.equals("s"))
+        
+        do
         {
-            System.out.println("Ingrese el nombre del estudiante");
-            String n=sc.nextLine();
-            System.out.println("Ingrese la edad");
-            int e=sc.nextInt();
+            System.out.println("Ingrese una opcion");
+            System.out.println("1. aGREGA");
+            System.out.println("1. LISTAR");
+            System.out.println("3. Salir");
+            op = sc.nextInt();
             sc.nextLine();
-            System.out.println("Ingrese la carrera");
-            String c=sc.nextLine();
-            Estudiante estu = new Estudiante();
-            estu.setNombre(n);
-            estu.setEdad(e);
-            estu.setCarrera(c);
-            estu.verDatos();
             
-            ec.agregar(estu);
-            
-            System.out.println("Desea agregar otro estudiante: s/n");
-            rpta=sc.nextLine();
-            
-        }   
-        System.out.println("Listando los estudiantes");
-        ec.listar();
+            switch (op) {
+                case 1 -> {
+                    System.out.println("Ingrese el nombre del estudiante");
+                    String n= sc.nextLine();
+                    System.out.println("Ingrese la edad");
+                    int e=sc.nextInt();
+                    sc.nextLine();
+                    System.out.println("Ingrese la carrera");
+                    String c=sc.nextLine();
+                    Estudiante estu = new Estudiante();
+                    estu.setNombre(n);
+                    estu.setEdad(e);
+                    estu.setCarrera(c);
+                    estu.verDatos();
+                    ec.agregar(estu);
+                }
+                case 2 -> {
+                    System.out.println("Listando los estudiantes");
+                    ec.listar();
+                }
+                case 3 -> System.out.println("Saliendo");
+                case 4 -> {
+                    System.out.println("Ingrese el nombre a eliminar");
+                    String nomel= sc.nextLine();
+                    ec.eliminar(nomel);
+                    ec.listar();
+                    System.out.println("El estudiante a sido eliminado");
+                }
+                default -> {
+                }
+            }
+        } while(op != 3);
+        
                 
     }
     

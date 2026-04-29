@@ -20,4 +20,12 @@ public class EstudianteControlador {
             stds.get(i).verDatos();
         }
     }
+    public void eliminar(String nombreeliminar){
+        for(int i=0; i<stds.size(); i++){
+            if (stds.get(i).getNombre().equals(nombreeliminar)){
+                stds.remove(i);
+            }
+        }
+        
+    }
 }
